@@ -13,7 +13,7 @@ import (
 // represents return value(s) obtained via Must()
 type Value []interface{}
 
-// calls panic() if condition is non-nil error, true bool or any other type
+// calls panic() if condition is non-nil error, true bool or any other type.
 // optional arguments, if given, must start from string and will be passed to
 // fmt.Sprintf
 func Panic(condition interface{}, args ...interface{}) {
