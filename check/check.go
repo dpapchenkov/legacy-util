@@ -14,13 +14,27 @@ import (
 type Value []interface{}
 
 // calls panic() if condition is non-nil error, true bool or any other type
-func Panic(condition interface{}) {
+// optional arguments, if given, must start from string and will be passed to
+// fmt.Sprintf
+func Panic(condition interface{}, args ...interface{}) {
+	var message string
+	if len(args) > 0 {
+		message = args[0].(string)
+		if len(args) > 1 {
+			message = fmt.Sprintf(message, args[1:]...)
+		}
+	}
 	switch cond := condition.(type) {
 	case error:
-		panic(cond)
+		if len(message) == 0 {
+			message = cond.Error()
+		}
 	case bool:
-		if cond {
-			panic("condition is true")
+		if !cond {
+			return
+		}
+		if len(message) == 0 {
+			message = "condition is true"
 		}
 	case nil:
 		return
@@ -29,6 +43,7 @@ func Panic(condition interface{}) {
 			panic(fmt.Sprintf("unsupported type %T", cond))
 		}
 	}
+	panic(message)
 }
 
 // calls panic() if last arg is non-nil error or not an error,
