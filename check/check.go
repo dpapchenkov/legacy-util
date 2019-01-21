@@ -17,9 +17,7 @@ type Value []interface{}
 func Panic(condition interface{}) {
 	switch cond := condition.(type) {
 	case error:
-		if cond != nil {
-			panic(cond)
-		}
+		panic(cond)
 	case bool:
 		if cond {
 			panic("condition is true")
