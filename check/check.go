@@ -72,11 +72,11 @@ func (v Value) SetVars(targets ...interface{}) {
 	}
 	for i, t := range targets {
 		p := reflect.ValueOf(t)
-		if p.IsValid() && p.Kind() != reflect.Ptr {
-			panic(fmt.Sprintf("non-pointer argument at %d", i))
-		}
 		if !p.IsValid() {
 			continue
+		}
+		if p.Kind() != reflect.Ptr {
+			panic(fmt.Sprintf("non-pointer argument at %d", i))
 		}
 		p.Elem().Set(reflect.ValueOf(v[i]))
 	}
