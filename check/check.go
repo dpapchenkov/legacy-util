@@ -33,7 +33,7 @@ func Panic(condition interface{}) {
 	}
 }
 
-// calls panic() if last arg is non-nil error or not an error
+// calls panic() if last arg is non-nil error or not an error,
 // returns other arguments excluding last otherwise
 func Must(args ...interface{}) Value {
 	switch err := args[len(args)-1].(type) {
@@ -64,7 +64,7 @@ func (v Value) SetVar(offset int, target interface{}) {
 }
 
 // sets target vars to return-values using reflect.
-// targets myst be a pointer and have compatible type, targets count must be
+// targets myst be a pointer of compatible type or nil, targets count must be
 // equal to count of return-values excluding error.
 func (v Value) SetVars(targets ...interface{}) {
 	if len(v) != len(targets) {
@@ -72,8 +72,11 @@ func (v Value) SetVars(targets ...interface{}) {
 	}
 	for i, t := range targets {
 		p := reflect.ValueOf(t)
-		if p.Kind() != reflect.Ptr {
+		if p.IsValid() && p.Kind() != reflect.Ptr {
 			panic(fmt.Sprintf("non-pointer argument at %d", i))
+		}
+		if !p.IsValid() {
+			continue
 		}
 		p.Elem().Set(reflect.ValueOf(v[i]))
 	}
