@@ -1,4 +1,5 @@
 # Generic error-checking for go
+[![GoDoc](https://godoc.org/git.ppdv.net/go/util/check?status.svg)](https://godoc.org/git.ppdv.net/go/util/check)
 ```
 package main
 
@@ -23,4 +24,3 @@ func main() {
 	check.Must(demoError(1234))
 }
 ```
-
