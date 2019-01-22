@@ -10,7 +10,7 @@ import (
 )
 
 // represents return value(s) obtained via Must()
-type Value []interface{}
+type values []interface{}
 
 // calls panic() if condition is non-nil error, true bool or any other type.
 // optional arguments, if given, must start from string and will be passed to
@@ -45,7 +45,7 @@ func Panic(condition interface{}, args ...interface{}) {
 
 // calls Panic() on last arg, returns remaining
 // does nothing if no args given, returns nil if less than 2 args
-func Must(args ...interface{}) Value {
+func Must(args ...interface{}) values {
 	if len(args) == 0 {
 		return nil
 	}
@@ -63,7 +63,7 @@ func Must2(arg0, arg1 interface{}) interface{} {
 
 // sets target to value of v[offset] using reflect.
 // target must be a pointer and have compatible type
-func (v Value) SetVar(offset int, target interface{}) {
+func (v values) SetVar(offset int, target interface{}) {
 	if offset > len(v) || offset < 0 {
 		panic("invalid offset")
 	}
@@ -74,10 +74,10 @@ func (v Value) SetVar(offset int, target interface{}) {
 	p.Elem().Set(reflect.ValueOf(v[offset]))
 }
 
-// sets target vars to return-values using reflect.
+// sets target vars to values of v using reflect.
 // targets must be a pointer of compatible type or nil, targets count must be
 // equal to len(v).
-func (v Value) SetVars(targets ...interface{}) {
+func (v values) SetVars(targets ...interface{}) {
 	if len(v) != len(targets) {
 		panic("invalid number of targets passed")
 	}
