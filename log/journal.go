@@ -1,7 +1,7 @@
 // SystemD journal support based on CoreOS Implementation
 // Copyright © 2015 CoreOS, Inc.
-// Copyright © 2019 Dmitry V. Papchenkoff
 // License: Apache 2.0 http://www.apache.org/licenses/LICENSE-2.0
+//
 // Other drivers written from scratch and MIT-licensed.
 package log
 

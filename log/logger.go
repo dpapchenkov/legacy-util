@@ -1,5 +1,7 @@
 // simple logging framework for go with support for syslog, file (including
 // os.Stderr) and SystemD journal.
+//
+// Copyright © 2019 Dmitry V. Papchenkoff
 package log
 
 import (
