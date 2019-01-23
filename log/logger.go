@@ -194,6 +194,10 @@ func init() {
 // optional arguments, if given, must start from string and will be passed to
 // fmt.Sprintf
 func Panic(condition interface{}, args ...interface{}) {
+	panic_(1, condition, args...)
+}
+
+func panic_(depth int, condition interface{}, args ...interface{}) {
 	var message string
 	if len(args) > 0 {
 		message = args[0].(string)
@@ -218,7 +222,7 @@ func Panic(condition interface{}, args ...interface{}) {
 	default:
 		message = fmt.Sprintf("unsupported type %T", cond)
 	}
-	Logf(P_Err, 1, "PANIC: %s", message)
+	Logf(P_Err, depth+1, "PANIC: %s", message)
 	panic(message)
 }
 
@@ -228,16 +232,17 @@ func Must(args ...interface{}) check.Values {
 	if len(args) == 0 {
 		return nil
 	}
-	Panic(args[len(args)-1])
+	panic_(1, args[len(args)-1])
 	if len(args) < 2 {
 		return nil
 	}
 	return args[:len(args)-1]
 }
 
-// calls Must(arg0, arg1), returns arg0, useful for one-line type-assertion
+// calls Panic(arg1), returns arg0, useful for one-line type-assertion
 func Must2(arg0, arg1 interface{}) interface{} {
-	return Must(arg0, arg1)[0]
+	panic_(1, arg1)
+	return arg0
 }
 
 // Generates trace information at depth
